@@ -13,7 +13,7 @@ void *memcpy(void *dest, const void *src, size_t count)
 
 #define NUMBER_BASE 10
 
-int32_t atoi(const char *str)
+int32_t atoi(char *str)
 {
     int32_t result = 0;
     char *current = str;
@@ -29,7 +29,7 @@ int32_t atoi(const char *str)
     return result;
 }
 
-size_t strlen(const char *str)
+size_t strlen(char *str)
 {
     // TODO: Read this per DWORD instead of per byte.
     // CPU likes that better :)
@@ -44,7 +44,7 @@ size_t strlen(const char *str)
     return (size_t)(reader - str);
 }
 
-char *reverse(const char *str)
+char *reverse(char *str)
 {
     /**
      * Classic reverse algorithm:
@@ -68,7 +68,7 @@ char *reverse(const char *str)
     return str;
 }
 
-char *itoa(int32_t value, const char *str, int32_t base)
+char *itoa(int32_t value, char *str, int32_t base)
 {
     char *result = str;
 

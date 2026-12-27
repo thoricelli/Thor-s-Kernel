@@ -2,8 +2,8 @@
 
 #pragma once
 
-#include "multiboot2/info/multiboot2.h"
 #include <stdint.h>
+#include "multiboot2.h"
 
 struct multiboot_start
 {

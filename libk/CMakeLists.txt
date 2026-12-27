@@ -8,9 +8,6 @@ set(
 
 add_library(k STATIC ${SOURCES})
 
-target_include_directories(
-    k PUBLIC ${PROJECT_SOURCE_DIR}/include
-    k PRIVATE ${PROJECT_SOURCE_DIR}/src
-)
+target_include_directories(k PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
 target_compile_options(k PRIVATE -ffreestanding -nostdlib -g)

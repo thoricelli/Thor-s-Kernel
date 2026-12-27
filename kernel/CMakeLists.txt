@@ -1,18 +1,15 @@
-project(kernel LANGUAGES C CXX ASM_NASM)
+project(kernel LANGUAGES C CXX ASM)
 
 set(ISO_DIR ${CMAKE_BINARY_DIR}/isodir)
 set(GRUB_CFG ${PROJECT_SOURCE_DIR}/grub.cfg)
 
 set(
     SOURCES
-    src/multiboot2/header.cpp
-    src/multiboot2/boot.asm
-    src/multiboot2/boot32.asm
-    src/multiboot2/boot64.asm
-    src/multiboot2/info/multiboot2_info.cpp
-    
     src/drivers/vga/vga-text.cpp
+
+    ../multiboot2/src/header.cpp # Ugh... TODO.
     
+    src/arch/x86_32/boot.s
     src/main.cpp
 )
 
@@ -30,7 +27,6 @@ set_target_properties(kernel PROPERTIES
 target_compile_options(kernel PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-ffreestanding -fno-exceptions -fno-rtti -Wall -Wextra -g>
     $<$<COMPILE_LANGUAGE:C>:-ffreestanding -Wall -Wextra -g>
-    $<$<COMPILE_LANGUAGE:ASM_NASM>:-g -F dwarf>
 )
 
 target_link_options(kernel PRIVATE
@@ -40,6 +36,7 @@ target_link_options(kernel PRIVATE
 )
 
 target_link_libraries(kernel PRIVATE k)
+target_link_libraries(kernel PRIVATE multiboot2)
 
 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
     set(GRUB_MKRESCUE_CMD wsl grub-mkrescue)

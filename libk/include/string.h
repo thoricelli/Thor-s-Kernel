@@ -14,22 +14,22 @@ extern "C"
     /**
      * Converts the C-string `str` to a number.
      */
-    int32_t atoi(const char *str);
+    int32_t atoi(char *str);
 
     /**
      * Calculates the length of a C-string.
      */
-    size_t strlen(const char *str);
+    size_t strlen(char *str);
 
     /**
      * Reverses the given C-string.
      */
-    char *reverse(const char *str);
+    char *reverse(char *str);
 
     /**
      * Converts numeric value to C-string.
      */
-    char *itoa(int32_t value, const char *str, int32_t base);
+    char *itoa(int32_t value, char *str, int32_t base);
 
 #ifdef __cplusplus
 }

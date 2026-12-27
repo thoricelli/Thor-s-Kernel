@@ -1,5 +1,5 @@
 #include "drivers/vga/vga-text.hpp"
-#include "multiboot2/info/multiboot2_header.hpp"
+#include <multiboot2_header.hpp>
 
 #include <string.h>
 

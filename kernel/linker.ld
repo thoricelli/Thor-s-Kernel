@@ -5,9 +5,13 @@ SECTIONS
 {
     . = 1M;
 
-    .text ALIGN(CONSTANT(MAXPAGESIZE)) :
+    .multiboot ALIGN(8) :
     {
         *(.multiboot)
+    }
+
+    .text ALIGN(CONSTANT(MAXPAGESIZE)) :
+    {
         *(.text)
     }
 
