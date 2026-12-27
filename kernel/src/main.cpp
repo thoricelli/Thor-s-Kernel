@@ -5,6 +5,7 @@
 
 void vga_test()
 {
+    VGAText::Clear();
     VGAText::SetColor(VGA_COLOR_WHITE, VGA_COLOR_BLACK);
 
     VGAText::WriteLine("Hello world!");

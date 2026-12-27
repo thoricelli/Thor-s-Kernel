@@ -17,6 +17,8 @@
 // 8 MSB are attribute, 8 LSB are character.
 #define VGA_ENTRY_SIZE_BYTES 2
 
+#define VGA_TOTAL_SIZE_BYTES VGA_TEXT_TOTAL_CHARACTERS *VGA_ENTRY_SIZE_BYTES
+
 enum vga_color
 {
     VGA_COLOR_BLACK = 0,
@@ -79,4 +81,8 @@ public:
      * Moves each text line to the one above, discards the top line.
      */
     static void ScrollUpLine();
+    /**
+     * Clears the entire VGA buffer.
+     */
+    static void Clear();
 };
