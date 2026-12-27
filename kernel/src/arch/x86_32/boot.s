@@ -19,4 +19,4 @@ _start:
 
     # ASM is scary... let's get out of here!!
     call kernel_main
-    ret
+    hlt
