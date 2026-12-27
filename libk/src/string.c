@@ -104,3 +104,13 @@ char *itoa(int32_t value, char *str, int32_t base)
 
     return str;
 }
+
+void *memset(void *dest, int32_t ch, size_t count)
+{
+    for (size_t i = 0; i < count; i++)
+    {
+        ((int32_t *)dest)[i] = ch;
+    }
+
+    return dest;
+}

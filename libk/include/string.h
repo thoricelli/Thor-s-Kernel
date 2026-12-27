@@ -31,6 +31,10 @@ extern "C"
      */
     char *itoa(int32_t value, char *str, int32_t base);
 
+    /**
+     * Copies the value of `ch`, `count` amount of times.
+     */
+    void *memset(void *dest, int32_t ch, size_t count);
 #ifdef __cplusplus
 }
 #endif
